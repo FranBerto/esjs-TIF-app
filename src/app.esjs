@@ -1,22 +1,26 @@
-importar { Terminal } desde '@es-js/terminal'
+importar { Terminal } desde "@es-js/terminal"
+importar { validarSecreto } desde "https://desarrollo-aplicaciones.vercel.app/2024/code/validar-secreto.js"
+importar { obtenerJson } desde "https://desarrollo-aplicaciones.vercel.app/2024/code/obtener-json.js"
+importar { calcularProximoFeriado } desde "https://desarrollo-aplicaciones.vercel.app/2024/code/calcular-proximo-feriado.js"
 
-asincrono funcion inicio() {
-	Terminal.limpiar()
 
-	Terminal.escribir('Ingresa un valor:')
+const dni = '41135650'
 
-	const resultado = esperar Terminal.leer()
+Terminal.escribir("Ingresá tu Palabra Secreta:")
+const palabraSecreta = esperar Terminal.leer()
 
-	Terminal.escribir({
-		Resultado: resultado,
-		Tipo: tipoDe resultado,
-	})
+Terminal.escribir("Cargando...")
 
-	Terminal.escribir('Presiona ENTER para volver a iniciar')
+si (esperar validarSecreto(dni, palabraSecreta)) {
+  Terminal.escribir("✅ Autenticación exitosa.")
+  Terminal.escribir("")
 
-	esperar Terminal.leerEnter()
+  const feriados = esperar obtenerJson("https://api.argentinadatos.com/v1/feriados/")
+  const proximoFeriado = calcularProximoFeriado(feriados)
 
-	esperar inicio()
+  Terminal.escribir("🎉 El próximo feriado es:")
+  Terminal.escribir("📅 Fecha: " + proximoFeriado.fecha)
+  Terminal.escribir("📌 Nombre: " + proximoFeriado.nombre)
+} sino {
+  Terminal.escribir("❌ Palabra Secreta incorrecta.")
 }
-
-inicio()
